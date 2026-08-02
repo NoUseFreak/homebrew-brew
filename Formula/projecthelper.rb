@@ -5,22 +5,22 @@
 class Projecthelper < Formula
   desc "Project helper tries to save time"
   homepage "https://github.com/nousefreak/projecthelper"
-  version "0.6.0"
+  version "0.7.0"
   license "MIT"
 
   on_macos do
-    if Hardware::CPU.intel?
-      url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.6.0/projecthelper_Darwin_x86_64.tar.gz"
-      sha256 "fe766f78b5085f756bbd7be8d391107436ee393804f086d677dc9eeed4bbef42"
+    on_intel do
+      url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.7.0/projecthelper_Darwin_x86_64.tar.gz"
+      sha256 "7cc8cb3573c7b1db3a60ecb495acf0954cd6c7370d58128479c9e377200cd707"
 
       def install
         bin.install "projecthelper"
         man1.install "manpages/projecthelper.1.gz"
       end
     end
-    if Hardware::CPU.arm?
-      url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.6.0/projecthelper_Darwin_arm64.tar.gz"
-      sha256 "1917753f63b935c1b8f552a5027a22229bb6a81a4015ecd3f4be59707ec4b242"
+    on_arm do
+      url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.7.0/projecthelper_Darwin_arm64.tar.gz"
+      sha256 "526566eb8d0e61a487f46a5acb6d0f1225be9a5de7b6827e7f5303dc7a892c58"
 
       def install
         bin.install "projecthelper"
@@ -30,22 +30,26 @@ class Projecthelper < Formula
   end
 
   on_linux do
-    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.6.0/projecthelper_Linux_arm64.tar.gz"
-      sha256 "348e1b7ff3934775245bd141be1714a1c112a2b41934e2e7d5c71a87a3a00706"
+    on_intel do
+      if Hardware::CPU.is_64_bit?
+        url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.7.0/projecthelper_Linux_x86_64.tar.gz"
+        sha256 "9110462f9e45bfe2f1ac3a269ca2dfa79c8a81c061b870b5d48e69febabf58d2"
 
-      def install
-        bin.install "projecthelper"
-        man1.install "manpages/projecthelper.1.gz"
+        def install
+          bin.install "projecthelper"
+          man1.install "manpages/projecthelper.1.gz"
+        end
       end
     end
-    if Hardware::CPU.intel?
-      url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.6.0/projecthelper_Linux_x86_64.tar.gz"
-      sha256 "ac63ec772924633894cc577d35450c358481e14daa6274673d6340c02d2f757c"
+    on_arm do
+      if Hardware::CPU.is_64_bit?
+        url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.7.0/projecthelper_Linux_arm64.tar.gz"
+        sha256 "d1bdf976c5ba3ef9fc591158bb245f7171391a407a67e878def91c03a6e7b187"
 
-      def install
-        bin.install "projecthelper"
-        man1.install "manpages/projecthelper.1.gz"
+        def install
+          bin.install "projecthelper"
+          man1.install "manpages/projecthelper.1.gz"
+        end
       end
     end
   end
