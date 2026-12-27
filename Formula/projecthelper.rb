@@ -5,13 +5,13 @@
 class Projecthelper < Formula
   desc "Project helper tries to save time"
   homepage "https://github.com/nousefreak/projecthelper"
-  version "0.8.1"
+  version "0.8.2"
   license "MIT"
 
   on_macos do
     on_intel do
-      url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.8.1/projecthelper_Darwin_x86_64.tar.gz"
-      sha256 "b63403b582144dd3c4faa625e019c8e61eb1ea0311f77f1a2e2e0f291380c19e"
+      url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.8.2/projecthelper_Darwin_x86_64.tar.gz"
+      sha256 "12b9ef92c9609ecfcf523d1cd0970107718a7ad49010a95b44c0b34d71b85705"
 
       def install
         bin.install "projecthelper"
@@ -19,8 +19,8 @@ class Projecthelper < Formula
       end
     end
     on_arm do
-      url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.8.1/projecthelper_Darwin_arm64.tar.gz"
-      sha256 "cd5878c1b435839d2feb2a4946942ce219753d46bc06072c4e13ac11e0eb7602"
+      url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.8.2/projecthelper_Darwin_arm64.tar.gz"
+      sha256 "e41db20df7749dcd6339e71388313e2f368872a7a19ece0a3f1004c7763488ec"
 
       def install
         bin.install "projecthelper"
@@ -32,8 +32,8 @@ class Projecthelper < Formula
   on_linux do
     on_intel do
       if Hardware::CPU.is_64_bit?
-        url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.8.1/projecthelper_Linux_x86_64.tar.gz"
-        sha256 "b47016277174d37f8612b7ccd29f9b9cadb6328fb1948844f1591994ece87b3c"
+        url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.8.2/projecthelper_Linux_x86_64.tar.gz"
+        sha256 "10c8ccf9f50a28850bdbb765d5c427a11fb019ed0f2bc1637cac4d417043ebaf"
 
         def install
           bin.install "projecthelper"
@@ -43,8 +43,8 @@ class Projecthelper < Formula
     end
     on_arm do
       if Hardware::CPU.is_64_bit?
-        url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.8.1/projecthelper_Linux_arm64.tar.gz"
-        sha256 "03b1901a9e59a28a88b9949cd14eb535f7896e55f85637aa0c6fb9eb33eafb0a"
+        url "https://github.com/NoUseFreak/projecthelper/releases/download/v0.8.2/projecthelper_Linux_arm64.tar.gz"
+        sha256 "2000312e7b53e53dbda1733b21fd33c2e897955144786603c1e9e7c494f73f0f"
 
         def install
           bin.install "projecthelper"
